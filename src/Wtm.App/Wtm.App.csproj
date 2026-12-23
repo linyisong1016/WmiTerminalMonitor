@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>Wtm.App</RootNamespace>
+    <AssemblyName>Wtm.App</AssemblyName>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <!-- 分目录便携版：托管运行库全部放进 runtime\ 子文件夹（由 tools/publish_portable.py 整理，
+         改写 deps.json 裸条目路径；带包内子路径的条目由 RuntimeProbe.cs 的启动钩子兜底加载），
+         根目录只保留 exe、入口程序集、WinUI 原生库与 XAML 产物。
+         单文件模式仍可在命令行用 -p:PublishSingleFile=true -p:IncludeAllContentForSelfExtract=true 开启。 -->
+    <PublishSingleFile>false</PublishSingleFile>
+    <IncludeAllContentForSelfExtract>false</IncludeAllContentForSelfExtract>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <NoWarn>$(NoWarn);NETSDK1244</NoWarn>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Platforms>x64</Platforms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>Assets\app_icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="Assets\app_icon.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\app_icon.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.0.1" />
+    <ProjectReference Include="..\Wtm.Core\Wtm.Core.csproj" />
+  </ItemGroup>
+
+  <!-- 修复：WindowsAppSDK 未打包自包含发布不会把应用自身的 XAML 编译产物
+       (App.xbf / MainWindow.xbf / Wtm.App.pri) 复制进 publish 目录，
+       导致发布版双击即崩在 Microsoft.UI.Xaml.dll (0xc000027b)。
+       这里在 Publish 之后显式补齐这些文件。 -->
+  <Target Name="CopyWinUIXamlOutputsToPublish" AfterTargets="Publish">
+    <ItemGroup>
+      <_WtmXamlPub Include="$(OutDir)App.xbf" Condition="Exists('$(OutDir)App.xbf')" />
+      <_WtmXamlPub Include="$(OutDir)MainWindow.xbf" Condition="Exists('$(OutDir)MainWindow.xbf')" />
+      <_WtmXamlPub Include="$(OutDir)Wtm.App.pri" Condition="Exists('$(OutDir)Wtm.App.pri')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_WtmXamlPub)" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="false" />
+    <!-- 单文件发布不会自动带上 Assets 里的运行时图标，需显式复制 -->
+    <ItemGroup>
+      <_WtmAssetsPub Include="$(OutDir)Assets\**\*" Condition="Exists('$(OutDir)Assets')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_WtmAssetsPub)" DestinationFiles="@(_WtmAssetsPub->'$(PublishDir)Assets\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="false" />
+    <Message Importance="high" Text="[Fix] XAML 产物已自动补齐到发布目录" />
+  </Target>
+</Project>

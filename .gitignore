@@ -1,0 +1,18 @@
+# 构建产物
+bin/
+obj/
+
+# 发布产物（体积较大，建议通过 GitHub Releases 分发）
+dist/
+publish/
+*.zip
+
+# IDE
+.vs/
+.idea/
+*.user
+
+# 临时输出与测试目录
+*.tmp
+.mt-test*/
+screen_overview.png

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Wtm.App/Wtm.App.csproj" />
+  <Project Path="src/Wtm.Core/Wtm.Core.csproj" />
+  <Project Path="src/Wtm.ConsoleHost/Wtm.ConsoleHost.csproj" />
+</Solution>

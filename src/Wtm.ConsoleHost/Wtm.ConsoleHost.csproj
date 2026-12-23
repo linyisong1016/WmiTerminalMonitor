@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Wtm.ConsoleHost</RootNamespace>
+    <AssemblyName>Wtm.ConsoleHost</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Wtm.Core\Wtm.Core.csproj" />
+  </ItemGroup>
+</Project>

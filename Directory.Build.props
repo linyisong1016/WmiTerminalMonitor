@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- 许可证元数据：许可证全文见仓库根目录 LICENSE -->
+    <PackageLicenseExpression>LicenseRef-MITNC-1.0</PackageLicenseExpression>
+    <Copyright>Copyright (c) 2026 linyisong</Copyright>
+  </PropertyGroup>
+</Project>

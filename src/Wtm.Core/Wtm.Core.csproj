@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Wtm.Core</RootNamespace>
+    <AssemblyName>Wtm.Core</AssemblyName>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="10.0.*" />
+    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="10.0.*" />
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="10.0.*" />
+  </ItemGroup>
+</Project>
